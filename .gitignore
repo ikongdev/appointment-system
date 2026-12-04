@@ -29,11 +29,8 @@ Thumbs.db
 *.sqlite3
 *.sqlite3-*
 
-# Runtime files and user uploads; retain directory placeholders.
-/storage/app/*
-!/storage/app/.gitignore
-/storage/framework/*
-!/storage/framework/.gitignore
-/storage/logs/*
-!/storage/logs/.gitignore
+# Runtime files and user uploads; retain nested directory placeholders.
+/storage/**
+!/storage/**/
+!/storage/**/.gitignore
 /public/uploads/
