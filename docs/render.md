@@ -64,6 +64,16 @@ Do not set `DB_URL` or `ASSET_URL` unless deliberately overriding this setup.
 The image has no `.env` files, local database, uploads, or local dependency/build
 directories. Dependencies and frontend assets are built from the lockfiles.
 
+## Optional portfolio customer entry
+
+After merging the Try as Customer feature into the deployed branch, set
+`DEMO_LOGIN_ENABLED=true` in Render's environment and redeploy. It defaults to
+`false`. The flag controls both the homepage button and the POST endpoint.
+Each signed-out visitor gets a separate fictional customer account; no email is
+sent. Entry is CSRF-protected and limited to five requests per minute per IP.
+Existing signed-in accounts are kept, and refreshing the booking page does not
+create another account. Normal registration and login remain available.
+
 ## One-time database setup with Render Free
 
 Free services have no shell, one-off jobs, persistent disk, or paid pre-deploy

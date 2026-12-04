@@ -3,6 +3,8 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardRedirectController;
+use App\Http\Controllers\Auth\DemoLoginController;
+use App\Http\Middleware\EnsureDemoLoginEnabled;
 
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SalonSettingController;
@@ -23,6 +25,10 @@ use App\Http\Controllers\Stylist\BlockController;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::post('/demo-login', DemoLoginController::class)
+    ->middleware([EnsureDemoLoginEnabled::class, 'guest', 'throttle:5,1'])
+    ->name('demo.login');
 
 Route::get('/dashboard', DashboardRedirectController::class)
     ->middleware(['auth'])

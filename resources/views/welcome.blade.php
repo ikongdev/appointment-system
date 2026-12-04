@@ -103,11 +103,22 @@
                         An all-in-one platform that simplifies booking, organizes schedules, and delivers a better beauty experience.
                     </p>
 
-                    <div class="mt-6 flex items-center gap-3">
+                    <div class="mt-6 flex flex-wrap items-center gap-3">
                         <a href="{{ route('register') }}"
                            class="h-10 px-5 py-3 rounded-md bg-[#7a0f0f] text-white text-xs font-extrabold tracking-[.08em] hover:opacity-90">
                             REGISTER NOW
                         </a>
+                        @guest
+                            @if (config('demo.login_enabled'))
+                                <form method="POST" action="{{ route('demo.login') }}">
+                                    @csrf
+                                    <button type="submit"
+                                            class="h-10 px-5 rounded-md border border-[#7a0f0f] text-[#7a0f0f] text-xs font-extrabold tracking-[.08em] hover:bg-white/40">
+                                        Try as Customer
+                                    </button>
+                                </form>
+                            @endif
+                        @endguest
                         <a href="#services"
                            class="h-10 px-5 py-3 rounded-md bg-[#A8A7A7] border-white text-[#ffffff] text-xs font-extrabold tracking-[.08em] hover:opacity-50">
                             SERVICES OFFERED
